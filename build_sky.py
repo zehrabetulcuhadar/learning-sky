@@ -95,12 +95,12 @@ def scene():
     o = []
     a = o.append
     a('<defs>')
-    a('<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset=".55" stop-color="#14103a"/><stop offset="1" stop-color="#241552"/></linearGradient>')
-    a('<radialGradient id="gold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fcd34d"/></radialGradient>')
+    a('<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#02040b"/><stop offset="1" stop-color="#070c1c"/></linearGradient>')
+    a('<radialGradient id="gold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eaff"/></radialGradient>')
     a('<linearGradient id="tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>')
     for p in planets:
         c = p["color"]
-        a(f'<radialGradient id="h-{p["id"]}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{c}" stop-opacity=".35"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
+        a(f'<radialGradient id="h-{p["id"]}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{c}" stop-opacity=".2"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
     a('</defs>')
     a('<style>')
     a('.tw{transform-box:fill-box;transform-origin:center;animation:tw 4s ease-in-out infinite}')
@@ -109,9 +109,9 @@ def scene():
     a('.ring{transform-box:fill-box;transform-origin:center;animation:rg 2.2s ease-out infinite}')
     a('.pl{animation:fl 7s ease-in-out infinite}')
     a('.ss{animation:shoot 10s linear infinite;opacity:0}')
-    a(f'.lbl{{font:500 {13 if n <= 6 else 11}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c7d2fe;text-anchor:middle}}')
-    a('.ttl{font:700 20px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#f5f3ff}')
-    a('.sub{font:500 13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#a5b4fc}')
+    a(f'.lbl{{font:500 {13 if n <= 6 else 11}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#b4bac8;text-anchor:middle}}')
+    a('.ttl{font:700 20px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#eef0f5}')
+    a('.sub{font:500 13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#b4bac8}')
     a('@keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}')
     a('@keyframes st{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}')
     a('@keyframes nw{0%,100%{opacity:.8;transform:scale(1) rotate(0)}50%{opacity:1;transform:scale(1.35) rotate(45deg)}}')
@@ -123,7 +123,7 @@ def scene():
     a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/>')
     for _ in range(70):
         x, y, r = rnd.uniform(6, W-6), rnd.uniform(10, H-10), rnd.choice([.8, 1, 1.2, 1.6])
-        a(f'<circle class="tw" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#e0e7ff" style="animation-delay:{rnd.uniform(0,4):.2f}s;animation-duration:{rnd.uniform(3,6):.1f}s"/>')
+        a(f'<circle class="tw" cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" style="animation-delay:{rnd.uniform(0,4):.2f}s;animation-duration:{rnd.uniform(3,6):.1f}s"/>')
 
     pos = {}
     for i, p in enumerate(planets):
@@ -157,7 +157,7 @@ def scene():
         if style == "ring":
             P.append(f'<g transform="rotate(-20 {x:.1f} {y:.1f})"><path d="M {x-r*1.85:.1f} {y:.1f} A {r*1.85:.1f} {r*.5:.1f} 0 0 0 {x+r*1.85:.1f} {y:.1f}" fill="none" stroke="{c}" stroke-opacity=".85" stroke-width="3"/></g>')
         if style == "moon":
-            P.append(f'<g><circle cx="{x+r*1.7:.1f}" cy="{y:.1f}" r="{r*.22:.1f}" fill="#e0e7ff"/>'
+            P.append(f'<g><circle cx="{x+r*1.7:.1f}" cy="{y:.1f}" r="{r*.22:.1f}" fill="#eef0f5"/>'
                      f'<animateTransform attributeName="transform" type="rotate" from="0 {x:.1f} {y:.1f}" to="360 {x:.1f} {y:.1f}" dur="14s" repeatCount="indefinite"/></g>')
         return "".join(P)
 
@@ -189,7 +189,7 @@ def scene():
         lst.sort(key=lambda s: (s.get("seriesOrder", 0), s["date"]))
         if len(lst) > 1:
             pts = " ".join(f'{spos[s["dir"]][0]:.1f},{spos[s["dir"]][1]:.1f}' for s in lst)
-            a(f'<polyline points="{pts}" fill="none" stroke="#fde68a" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4"/>')
+            a(f'<polyline points="{pts}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 4"/>')
 
     def spark(x, y, r, cls, delay):
         return (f'<g transform="translate({x:.1f} {y:.1f})"><path class="{cls}" style="animation-delay:{delay:.2f}s" '
@@ -197,7 +197,7 @@ def scene():
     for i, s in enumerate(posts):
         x, y = spos[s["dir"]]
         if i == len(posts) - 1:
-            a(f'<g transform="translate({x:.1f} {y:.1f})"><circle class="ring" r="9" fill="none" stroke="#fde68a" stroke-width="1.2"/></g>')
+            a(f'<g transform="translate({x:.1f} {y:.1f})"><circle class="ring" r="9" fill="none" stroke="#b9c6ff" stroke-width="1.2"/></g>')
             a(spark(x, y, 11, "new", 0))
         else:
             a(spark(x, y, 7, "st", i * .45))
@@ -270,24 +270,26 @@ def stats_svg():
     last = nice_date(posts[-1]["date"]) if posts else "not yet"
     sans = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
     mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    serif = "Texturina,Georgia,'Times New Roman',serif"  # the site's font if installed, else its fallback
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW} {SH}" width="{SW}" height="{SH}" role="img" aria-label="Learning sky: {total} stars">',
          f'<title>Learning sky counter</title><desc>{total} published posts, {drafts} drafts, {len(scheduled)} scheduled, across {n} planets.</desc>',
-         '<defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset=".55" stop-color="#14103a"/><stop offset="1" stop-color="#241552"/></linearGradient>',
-         '<radialGradient id="sgold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fcd34d"/></radialGradient>',
-         '<linearGradient id="sbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f28ac0"/></linearGradient></defs>',
+         '<defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#02040b"/><stop offset="1" stop-color="#070c1c"/></linearGradient>',
+         '<radialGradient id="sgold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eaff"/></radialGradient>',
+         '<linearGradient id="sbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef0f5"/><stop offset="1" stop-color="#b9c6ff"/></linearGradient></defs>',
          '<style>',
-         f'.big{{font:800 56px {sans};fill:#fde68a}} .k{{font:600 11px {mono};fill:#a5b4fc;letter-spacing:.12em}}',
-         f'.v{{font:600 15px {sans};fill:#f5f3ff}} .m{{font:500 12px {sans};fill:#c7d2fe}} .pl{{font:500 10px {mono};fill:#c7d2fe;text-anchor:middle}}',
+         f'.big{{font:600 56px {serif};fill:#fff}} .k{{font:600 11px {mono};fill:#8a92a3;letter-spacing:.12em}}',
+         f'.v{{font:600 15px {sans};fill:#eef0f5}} .m{{font:500 12px {sans};fill:#b4bac8}} .pl{{font:500 10px {mono};fill:#b4bac8;text-anchor:middle}}',
          f'.pc{{font:700 12px {sans};fill:#fff;text-anchor:middle}}',
          '.tw{transform-box:fill-box;transform-origin:center;animation:tw 3.4s ease-in-out infinite}',
          '.dim{opacity:.45}',
          '@keyframes tw{0%,100%{opacity:.6;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(45deg)}}',
          '@media (prefers-reduced-motion:reduce){.tw{animation:none}}',
          '</style>',
-         f'<rect width="{SW}" height="{SH}" rx="18" fill="url(#sbg)"/>']
+         f'<rect width="{SW}" height="{SH}" rx="18" fill="url(#sbg)"/>',
+         f'<rect x=".5" y=".5" width="{SW-1}" height="{SH-1}" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".1"/>']
     r2 = random.Random(5)
     for _ in range(26):
-        o.append(f'<circle cx="{r2.uniform(8, SW-8):.1f}" cy="{r2.uniform(8, SH-8):.1f}" r="{r2.choice([.7, 1, 1.3])}" fill="#e0e7ff" opacity="{r2.uniform(.2, .6):.2f}"/>')
+        o.append(f'<circle cx="{r2.uniform(8, SW-8):.1f}" cy="{r2.uniform(8, SH-8):.1f}" r="{r2.choice([.7, 1, 1.3])}" fill="#fff" opacity="{r2.uniform(.2, .6):.2f}"/>')
     # left: the big number
     o.append('<g transform="translate(46 62)"><path class="tw" d="M0 -16 Q0 0 16 0 Q0 0 0 16 Q0 0 -16 0 Q0 0 0 -16Z" fill="url(#sgold)"/></g>')
     o.append(f'<text class="big" x="72" y="84">{total}</text>')
@@ -314,7 +316,7 @@ def stats_svg():
     rx = 660
     o.append(f'<text class="k" x="{rx}" y="36">NEXT STAR</text><text class="v" x="{rx}" y="56">{escape(nxt)}</text>')
     o.append(f'<text class="k" x="{rx+124}" y="36">LAST STAR</text><text class="v" x="{rx+124}" y="56">{escape(last)}</text>')
-    o.append(f'<text class="k" x="{rx}" y="96">MILESTONE · {GOAL} ON EVERY PLANET</text>')
+    o.append(f'<text class="k" x="{rx}" y="96">MILESTONE · {GOAL} PER PLANET</text>')
     bw = 210
     o.append(f'<rect x="{rx}" y="106" width="{bw}" height="10" rx="5" fill="#ffffff" fill-opacity=".12"/>')
     if reached:
