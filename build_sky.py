@@ -6,6 +6,7 @@ Outputs (all regenerated, do not edit by hand):
   topics/<id>.md     one page per planet listing its posts
   sky-stats.svg      star counter card (stars, stars forming, next star, milestone)
   sky-embed.md       tile block + counter with absolute URLs, for the profile README
+  *-light.svg        day versions of the pictures (GitHub light theme)
   README.md          the SKY and POSTS blocks between the markers
   sky.json           the same sky as data, read by the personal site (zehrabetulcuhadar.github.io)
 
@@ -206,6 +207,32 @@ def scene():
         a(f'<g transform="translate({sx} {sy}) rotate(26)"><g class="ss" style="animation-delay:{sd}s"><line x1="-90" y1="0" x2="0" y2="0" stroke="url(#tail)" stroke-width="2" stroke-linecap="round"/><circle r="2.2" fill="#fff"/></g></g>')
     return o
 
+
+# Day version of a picture, for GitHub's light theme (the README shows it through <picture>).
+# Same drawing, recoloured to the site's day sky: blue sky, ink lines, no night stars.
+def to_day(svg):
+    rep = [
+        ('<stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#02040b"/><stop offset="1" stop-color="#070c1c"/>',
+         '<stop offset="0" stop-color="#8fbfe9"/><stop offset=".55" stop-color="#b5d6f0"/><stop offset="1" stop-color="#dcecf7"/>'),
+        ('<stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eaff"/>',
+         '<stop offset="0" stop-color="#17305c"/><stop offset="1" stop-color="#1f3aa8"/>'),
+        ('<stop offset="0" stop-color="#eef0f5"/><stop offset="1" stop-color="#b9c6ff"/>',
+         '<stop offset="0" stop-color="#1f3aa8"/><stop offset="1" stop-color="#5b7cff"/>'),
+        ("fill:#b4bac8", "fill:#2b3a52"), ("fill:#eef0f5", "fill:#101a2c"), ("fill:#8a92a3", "fill:#3d4e68"),
+        (".big{font:600 56px Texturina,Georgia,'Times New Roman',serif;fill:#fff}", ".big{font:600 56px Texturina,Georgia,'Times New Roman',serif;fill:#101a2c}"),
+        ('stroke="#fff" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 4"', 'stroke="#101a2c" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4"'),
+        ('stroke="#b9c6ff" stroke-width="1.2"', 'stroke="#1f3aa8" stroke-width="1.2"'),
+        ('fill="#ffffff" fill-opacity=".12"', 'fill="#101a2c" fill-opacity=".12"'),
+        ('fill="#eef0f5"/>', 'fill="#2b3a52"/>'),  # little moons
+        ('fill="none" stroke="#fff" stroke-opacity=".1"/>', 'fill="none" stroke="#101a2c" stroke-opacity=".16"/>'),
+    ]
+    for a, b in rep:
+        svg = svg.replace(a, b)
+    svg = re.sub(r'<circle class="tw"[^>]*/>\n?', "", svg)                       # night stars
+    svg = re.sub(r'<circle cx="[^"]*" cy="[^"]*" r="[^"]*" fill="#fff" opacity="[^"]*"/>', "", svg)  # counter's stars
+    svg = re.sub(r'<g transform="translate\([^)]*\) rotate\(26\)"><g class="ss".*?</g></g>\n?', "", svg)  # shooting stars
+    return svg
+
 body = scene()
 desc = f'{len(posts)} stars across {n} topic planets. Each post adds a star.'
 
@@ -217,6 +244,7 @@ full = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
         '<clipPath id="all"><rect width="900" height="420" rx="18"/></clipPath><g clip-path="url(#all)">'] + body + [
         '<text class="ttl" x="28" y="40">Zehra’s Learning Sky ✦</text>', f'<text class="sub" x="28" y="62">{sub}</text>', '</g></svg>']
 (ROOT / "sky.svg").write_text("\n".join(full), encoding="utf-8")
+(ROOT / "sky-light.svg").write_text(to_day("\n".join(full)), encoding="utf-8")
 
 # tiles
 R = 18
@@ -235,6 +263,7 @@ for i, p in enumerate(planets):
     t = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.2f} 0 {TW:.2f} {H}" width="{TW:.0f}" height="{H}" role="img" aria-label="{escape(p.get("label", p["name"]))}">',
          f'<title>{escape(p["name"])}</title>', f'<clipPath id="tile"><path d="{d}"/></clipPath><g clip-path="url(#tile)">'] + body + ['</g></svg>']
     (ROOT / f"sky-{i}.svg").write_text("\n".join(t), encoding="utf-8")
+    (ROOT / f"sky-{i}-light.svg").write_text(to_day("\n".join(t)), encoding="utf-8")
 
 # topic pages
 (ROOT / "topics").mkdir(exist_ok=True)
@@ -327,6 +356,7 @@ def stats_svg():
 
 stats = stats_svg()
 (ROOT / "sky-stats.svg").write_text(stats, encoding="utf-8")
+(ROOT / "sky-stats-light.svg").write_text(to_day(stats), encoding="utf-8")
 # Version stamp for the profile README image URLs. GitHub caches images (camo); a new ?v= on every
 # real change makes the profile show the new sky at once. It only changes when the pictures change.
 VER = hashlib.sha1(("\n".join(body) + stats).encode("utf-8")).hexdigest()[:8]
@@ -334,10 +364,12 @@ VER = hashlib.sha1(("\n".join(body) + stats).encode("utf-8")).hexdigest()[:8]
 # tile blocks (relative for this repo, absolute for the profile README)
 def tiles_block(base_img, base_link, q=""):
     w = f"{math.floor(1000 / n) / 10:.1f}%"
-    imgs = "".join(f'<a href="{base_link}topics/{p["id"]}.md"><img src="{base_img}sky-{i}.svg{q}" width="{w}" alt="{escape(p.get("label", p["name"]))}"></a>' for i, p in enumerate(planets))
+    imgs = "".join(f'<a href="{base_link}topics/{p["id"]}.md"><picture><source media="(prefers-color-scheme: light)" srcset="{base_img}sky-{i}-light.svg{q}">'
+                   f'<img src="{base_img}sky-{i}.svg{q}" width="{w}" alt="{escape(p.get("label", p["name"]))}"></picture></a>' for i, p in enumerate(planets))
     return f'<div align="center">\n\n<p>{imgs}</p>\n\n</div>'
 def counter_block(base_img, link, q=""):
-    return f'<div align="center">\n\n<a href="{link}"><img src="{base_img}sky-stats.svg{q}" width="100%" alt="{len(posts)} stars in the learning sky"></a>\n\n</div>'
+    return (f'<div align="center">\n\n<a href="{link}"><picture><source media="(prefers-color-scheme: light)" srcset="{base_img}sky-stats-light.svg{q}">'
+            f'<img src="{base_img}sky-stats.svg{q}" width="100%" alt="{len(posts)} stars in the learning sky"></picture></a>\n\n</div>')
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main/"
 rel = tiles_block("", "")
 absb = tiles_block(RAW, f"https://github.com/{OWNER}/{REPO}/blob/main/", f"?v={VER}")
