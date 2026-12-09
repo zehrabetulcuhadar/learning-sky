@@ -9,13 +9,13 @@
 <!-- SKY:START -->
 <div align="center">
 
-<p><a href="topics/basics.md"><img src="sky-0.svg" width="11.1%" alt="~/basics"></a><a href="topics/backend.md"><img src="sky-1.svg" width="11.1%" alt="~/backend"></a><a href="topics/frontend.md"><img src="sky-2.svg" width="11.1%" alt="~/frontend"></a><a href="topics/data.md"><img src="sky-3.svg" width="11.1%" alt="~/data"></a><a href="topics/quality.md"><img src="sky-4.svg" width="11.1%" alt="~/quality"></a><a href="topics/architecture.md"><img src="sky-5.svg" width="11.1%" alt="~/architecture"></a><a href="topics/ai.md"><img src="sky-6.svg" width="11.1%" alt="~/ai"></a><a href="topics/english.md"><img src="sky-7.svg" width="11.1%" alt="~/english"></a><a href="topics/news.md"><img src="sky-8.svg" width="11.1%" alt="~/news"></a></p>
+<p><a href="topics/basics.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-0-light.svg"><img src="sky-0.svg" width="11.1%" alt="~/basics"></picture></a><a href="topics/backend.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-1-light.svg"><img src="sky-1.svg" width="11.1%" alt="~/backend"></picture></a><a href="topics/frontend.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-2-light.svg"><img src="sky-2.svg" width="11.1%" alt="~/frontend"></picture></a><a href="topics/data.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-3-light.svg"><img src="sky-3.svg" width="11.1%" alt="~/data"></picture></a><a href="topics/quality.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-4-light.svg"><img src="sky-4.svg" width="11.1%" alt="~/quality"></picture></a><a href="topics/architecture.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-5-light.svg"><img src="sky-5.svg" width="11.1%" alt="~/architecture"></picture></a><a href="topics/ai.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-6-light.svg"><img src="sky-6.svg" width="11.1%" alt="~/ai"></picture></a><a href="topics/english.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-7-light.svg"><img src="sky-7.svg" width="11.1%" alt="~/english"></picture></a><a href="topics/news.md"><picture><source media="(prefers-color-scheme: light)" srcset="sky-8-light.svg"><img src="sky-8.svg" width="11.1%" alt="~/news"></picture></a></p>
 
 </div>
 
 <div align="center">
 
-<a href="#-posts"><img src="sky-stats.svg" width="100%" alt="18 stars in the learning sky"></a>
+<a href="#-posts"><picture><source media="(prefers-color-scheme: light)" srcset="sky-stats-light.svg"><img src="sky-stats.svg" width="100%" alt="18 stars in the learning sky"></picture></a>
 
 </div>
 <!-- SKY:END -->
